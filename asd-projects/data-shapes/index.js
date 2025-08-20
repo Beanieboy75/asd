@@ -35,19 +35,43 @@ $(document).ready(function () {
   /////////////////////////////////////////////////
 
   // TODO 1: create a new shape object and add it to the array
-  
 
-  // TODO 2: add a new property to all data shapes
+console.log("Original array:", dataShapes);
   
+// TODO 2: add a new property to all data shapes
+  for (let i = 0; i < dataShapes.length; i++) {
+  // Store the current object in the array
+  const currentShape = dataShapes[i];
+
+
+  if (currentShape.color === "red") {
+    currentShape.goodBehavior = "bounce";
+  } else if (currentShape.color === "blue") {
+    currentShape.goodBehavior = "blink";
+  } else {
+    currentShape.goodBehavior = "spin";
+  }
+}
+
+console.log("Updated array:", dataShapes);
 
   // TODO 3-a: add a function that handles the static display type
-  
-
+  function handleStatic(data) {
+  setBackgroundWithObject(data);
+  animationDetails.displayType = 1;
+}
   // TODO 4-a: add a function that handles the good display type
-  
+function handleGood(color, shape, repeat) {
+  setBackgroundWithSimple(color, shape, repeat);
+  animationDetails.displayType = 2;
+}
 
   // TODO 5-a: add a function that handles the bad display type
-  
+  function handleBad(data, repeat) {
+  repeat++;
+  setBackgroundWithMixed(data, repeat);
+  animationDetails.displayType = 3;
+}
 
   /////////////////////////////////////////////////
   // BUTTON HANDLERS BELOW HERE (3-b, 4-b, 5-b) ///
@@ -152,14 +176,6 @@ $(document).ready(function () {
   function setBackgroundWithObject(obj) {
     $("#shape").css("background", `url(images/${obj.color}-${obj.shape}.png)`);
     setBackgroundRepeat(obj.repeat);
-  }
-  function setBackgroundWithSimple(color, shape, repeat) {
-    $("#shape").css("background", `url(images/${color}-${shape}.png)`);
-    setBackgroundRepeat(repeat);
-  }
-  function setBackgroundWithMixed(obj, repeat) {
-    $("#shape").css("background", `url(images/${obj.color}-${obj.shape}.png)`);
-    setBackgroundRepeat(repeat);
   }
   function setBackgroundRepeat(repeat) {
     $("#shape").css("background-size", `${100 / repeat}% ${100 / repeat}%`);
